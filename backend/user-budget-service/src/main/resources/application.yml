@@ -1,0 +1,42 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: user-budget-service
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/paymind_db}
+    username: ${SPRING_DATASOURCE_USERNAME:paymind}
+    password: ${SPRING_DATASOURCE_PASSWORD:paymind_secret}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:paymind_redis_secret}
+      timeout: 2000ms
+
+  security:
+    jwt:
+      secret: ${JWT_SECRET:paymind-super-secret-jwt-key-256-bits-long}
+      expiration: 86400000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics
+
+logging:
+  level:
+    com.paymind: DEBUG
